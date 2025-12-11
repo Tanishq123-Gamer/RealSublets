@@ -37,15 +37,15 @@ sudo systemctl enable postgresql
 
 # Install dependencies
 print_status "Installing dependencies..."
-cd ~/app/real-sublets/backend
+cd ~/app/RealSublets/backend
 npm install
 
-cd ~/app/real-sublets
+cd ~/app/RealSublets
 npm install
 
 # Create environment file
 print_status "Creating environment file..."
-cd ~/app/real-sublets/backend
+cd ~/app/RealSublets/backend
 cat > .env << EOF
 PORT=3001
 JWT_SECRET=your-super-secret-jwt-key-change-this-for-production
@@ -65,18 +65,18 @@ EOF
 
 # Build frontend
 print_status "Building frontend..."
-cd ~/app/real-sublets
+cd ~/app/RealSublets
 npm run build
 
 
 # Create PM2 ecosystem file
 print_status "Creating PM2 configuration..."
-cd ~/app/real-sublets
+cd ~/app/RealSublets
 cat > ecosystem.config.cjs << EOF
 module.exports = {
   apps: [
     {
-      name: 'real-sublets-backend',
+      name: 'RealSublets-backend',
       cwd: './backend',
       script: 'src/server.js',
       instances: 1,
@@ -88,7 +88,7 @@ module.exports = {
       }
     },
     {
-      name: 'real-sublets-frontend',
+      name: 'RealSublets-frontend',
       script: 'node_modules/.bin/vite',
       args: 'preview --port 3000 --host 0.0.0.0',
       instances: 1,
