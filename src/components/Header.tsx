@@ -43,7 +43,7 @@ export function Header() {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <Building2 className="h-8 w-8" />
-            <span className="text-xl font-bold tracking-tight">RENTCONNECT</span>
+            <span className="text-xl font-bold tracking-tight">RealSublets</span>
           </Link>
 
           <nav className="hidden items-center gap-6 md:flex">
